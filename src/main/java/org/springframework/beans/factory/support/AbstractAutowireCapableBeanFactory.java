@@ -107,7 +107,7 @@ public abstract class AbstractAutowireCapableBeanFactory extends AbstractBeanFac
 		}
 
 		//执行BeanPostProcessor的后置处理
-		wrappedBean = applyBeanPostProcessorsAfterInitialization(bean, beanName);
+		wrappedBean = applyBeanPostProcessorsAfterInitialization(wrappedBean, beanName);
 		return wrappedBean;
 	}
 
