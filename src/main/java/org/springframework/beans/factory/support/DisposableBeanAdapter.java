@@ -32,7 +32,7 @@ public class DisposableBeanAdapter implements DisposableBean {
 			((DisposableBean) bean).destroy();
 		}
 
-		//避免同时继承自DisposableBean，且自定义方法与DisposableBean方法同名，销毁方法执行两次的情况
+		//避免业务Bean类同时实现DisposableBean接口，且XML配置文件中Bean的自定义方法与DisposableBean方法同名，销毁方法执行两次的情况
 		if (StrUtil.isNotEmpty(destroyMethodName) && !(bean instanceof DisposableBean && "destroy".equals(this.destroyMethodName))) {
 			//执行自定义方法
 			Method destroyMethod = ClassUtil.getPublicMethod(bean.getClass(), destroyMethodName);
