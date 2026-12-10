@@ -49,7 +49,7 @@ public abstract class AbstractAutowireCapableBeanFactory extends AbstractBeanFac
 	}
 
 	/**
-	 * 注册有销毁方法的bean，即bean继承自DisposableBean或有自定义的销毁方法
+	 * 注册有销毁方法的bean，即bean实现DisposableBean接口或有自定义的销毁方法
 	 *
 	 * @param beanName
 	 * @param bean
